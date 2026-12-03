@@ -1,0 +1,19 @@
+[package]
+name = "amused-jmap-watcher"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Notify a Muse side chat about new mail in a JMAP mailbox"
+
+[dependencies]
+amused-sdk = "0.1.0"
+anyhow = "1"
+fs2 = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "json"] }
+rusqlite = "0.37"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt", "time", "sync"] }
+toml = "0.9"
+uuid = "1"

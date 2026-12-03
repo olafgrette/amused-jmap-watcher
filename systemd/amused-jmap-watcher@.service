@@ -1,0 +1,25 @@
+[Unit]
+Description=JMAP mailbox watcher (%i)
+After=network-online.target amused.service
+Wants=network-online.target
+
+[Service]
+# Set User= to the AMuseD operator account in a local drop-in.
+User=amused-operator
+ExecStart=/usr/local/bin/amused-jmap-watcher /etc/amused-jmap-watcher/%i.toml
+LoadCredential=jmap-token:/etc/amused-jmap-watcher/credentials/%i.token
+StateDirectory=amused-jmap-watcher/%i
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=5s
+RestartSteps=5
+RestartMaxDelaySec=5min
+RestartPreventExitStatus=64 78
+
+[Install]
+WantedBy=multi-user.target
