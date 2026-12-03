@@ -3,6 +3,7 @@ name = "amused-jmap-watcher"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
+license = "Apache-2.0"
 description = "Notify a Muse side chat about new mail in a JMAP mailbox"
 
 [dependencies]
